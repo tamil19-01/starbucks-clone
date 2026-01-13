@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>StarBucks Menu</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- ...existing code... -->
+    <style>
+        body {
+            background-color: rgba(38, 145, 86, 0.721);
+            padding-top: 70px;
+        }
+
+        .nav-item {
+            align-self: center;
+            margin-left: 15px;
+            margin-right: 15px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        h1,
+        h2 {
+            color: #1F2020;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            justify-content: space-between;
+            transition: box-shadow 0.3s ease, transform 0.3s cubic-bezier(.25, .8, .25, 1);
+        }
+
+        .card-img-top {
+            height: 180px;
+            object-fit: cover;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .category-title {
+            margin-top: 50px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #267A56;
+            padding-bottom: 5px;
+            color: #267A56;
+            font-weight: 600;
+        }
+
+        .price {
+            font-weight: 700;
+            color: #198754;
+            font-size: 1.1rem;
+        }
+
+        main.container {
+            display: flex;
+            gap: 30px;
+        }
+
+        .menu-section {
+            flex: 3;
+        }
+
+        .cart-section {
+            flex: 1;
+            background: #f8f5e9;
+            border-radius: 15px;
+            padding: 20px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            border: 2px solid #267A56;
+        }
+
+        .cart-section h2 {
+            color: #267A56;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #ccc;
+            gap: 8px;
+        }
+
+        .cart-item span {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .cart-item button {
+            margin-left: 4px;
+            min-width: 32px;
+        }
+
+        .btn-add,
+        .btn-success,
+        .btn-danger {
+            outline: none;
+            transition: box-shadow 0.2s;
+        }
+
+        .btn-add:focus,
+        .btn-success:focus,
+        .btn-danger:focus {
+            box-shadow: 0 0 0 3px #a5d6a7;
+        }
+
+        .btn-add {
+            background-color: #198754;
+            border: none;
+            color: white;
+            border-radius: 22px;
+            padding: 6px 15px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-add:hover {
+            background-color: #0f593e;
+        }
+
+        .total {
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin-top: 15px;
+            color: #1f2020;
+            text-align: right;
+        }
+
+        @media (max-width: 992px) {
+            main.container {
+                flex-direction: column;
+            }
+
+            .cart-section {
+                max-height: none;
+                margin-top: 30px;
+            }
+        }
+
+        .btn-success {
+            background-color: #198754;
+            border: none;
+            border-radius: 22px;
+            padding: 10px;
+            transform: scale(0.98);
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-success:hover {
+            background-color: #0f593e;
+        }
+
+        .btn-danger {
+            background-color: #d32f2f;
+            border: none;
+            border-radius: 22px;
+            padding: 6px 10px;
+            font-weight: 600;
+            color: #fff;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-danger:hover {
+            background-color: #b71c1c;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 24px rgba(25, 135, 84, 0.18), 0 1.5px 8px rgba(0, 0, 0, 0.10);
+            transform: translateY(-6px) scale(1.03);
+            color: #0f593e;
+            background-color: #e6f4ea;
+        }
+
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            display: none;
+            background: #198754;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+            animation: fadein 0.5s, fadeout 0.5s 1s;
+        }
+
+        @keyframes fadein {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeout {
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <nav class="navbar fixed-top navbar-expand-lg navbar-dark" style="background-color: #1F2020;">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <img src="Images/starbucks.png" alt="Starbucks Logo" width="30" height="30" />
+                StarBucks
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavMenu"
+                aria-controls="navbarNavMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNavMenu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="menu.html">Menu</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#specials">Specials</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <div class="menu-section">
+
+            <h1 class="text-center">Our Menu</h1>
+
+            <!-- Hot Coffees -->
+            <section>
+                <h2 class="category-title">Hot Coffees</h2>
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+
+                    <div class="col d-flex">
+                        <div class="card w-100">
+                            <img src="Images/espresso.webp" class="card-img-top" alt="Espresso" />
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Espresso</h5>
+                                <p class="card-text">Strong and intense classic espresso shot.</p>
+                                <p class="price">₹220</p>
+                                <button class="btn-add" data-name="Espresso" data-price="220">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col d-flex">
+                        <div class="card w-100">
+                            <img src="Images/icedlatte.webp" class="card-img-top" alt="Latte" />
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Caffe Latte</h5>
+                                <p class="card-text">Espresso with steamed milk, smooth and creamy.</p>
+                                <p class="price">₹355</p>
+                                <button class="btn-add" data-name="Caffe Latte" data-price="355">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col d-flex">
+                        <div class="card w-100">
+                            <img src="Images/Cappuccino.webp" class="card-img-top" alt="Cappuccino" />
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Cappuccino</h5>
+                                <p class="card-text">Espresso with steamed and foamed milk, velvety texture.</p>
+                                <p class="price">₹355</p>
+                                <button class="btn-add" data-name="Cappuccino" data-price="355">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col d-flex">
+                        <div class="card w-100">
+                            <img src="Images/flat_White.jpg" class="card-img-top" alt="Flat White" />
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Flat White</h5>
+                                <p class="card-text">Velvety microfoam coffee with rich espresso flavor.</p>
+                                <p class="price">₹400</p>
+                                <button class="btn-add" data-name="Flat White" data-price="400">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- New Hot Coffee 1 -->
+                    <div class="col d-flex">
+                        <div class="card w-100">
+                            <img src="Images/macchiato.webp" class="card-img-top" alt="Macchiato" />
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Macchiato</h5>
+                                <p class="card-text">Espresso with a dollop of steamed milk foam.</p>
+                                <p class="price">₹330</p>
+                                <button class="btn-add" data-name="Macchiato" data-price="330">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- New Hot Coffee 2 -->
+                    <div class="col d-flex">
+                        <div class="card w-100">
+                            <img src="Images/affogato.jpg" class="card-img-top" alt="Affogato" />
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Affogato</h5>
+                                <p class="card-text">Espresso poured over creamy vanilla ice cream.</p>
+                                <p class="price">₹440</p>
+                                <button class="btn-add" data-name="Affogato" data-price="440">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- Iced Beverages -->
+            <section>
+                <h2 class="category-title">Iced Beverages</h2>
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+
+                    <div class="col d-flex">
+                        <div class="card w-100">
+                            <img src="Images/icedcoffee.avif" class="card-img-top" alt="Iced Coffee" />
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Iced Coffee</h5>
+                                <p class="card-text">Chilled coffee over ice with refreshing taste.</p>
+                                <p class="price">₹310</p>
+                                <button class="btn-add" data-name="Iced Coffee" data-price="310">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col d-flex">
+                        <div class="card w-100">
+                            <img src="Images/coldbrew.webp" class="card-img-top" alt="Cold Brew" />
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Cold Brew</h5>
+                                <p class="card-text">Slow steeped for a smooth and rich cold coffee.</p>
+                                <p class="price">₹375</p>
+                                <button class="btn-add" data-name="Cold Brew" data-price="375">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col d-flex">
+                        <div class="card w-100">
+                            <img src="Images/icedlatte.webp" class="card-img-top" alt="Iced Latte" />
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Iced Latte</h5>
+                                <p class="card-text">Creamy espresso with chilled milk over ice.</p>
+                                <p class="price">₹440</p>
+                                <button class="btn-add" data-name="Iced Latte" data-price="440">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col d-flex">
+                        <div class="card w-100">
+                            <img src="Images/frappucino.jpeg" class="card-img-top" alt="Frappuccino" />
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Frappuccino</h5>
+                                <p class="card-text">Blended coffee with ice, milk, and frosting.</p>
+                                <p class="price">₹440</p>
+                                <button class="btn-add" data-name="Frappuccino" data-price="440">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- New Iced Beverage 1 -->
+                    <div class="col d-flex">
+                        <div class="card w-100">
+                            <img src="Images/iced_mocha.jpeg" class="card-img-top" alt="Iced Mocha" />
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Iced Mocha</h5>
+                                <p class="card-text">Iced espresso with chocolate and milk.</p>
+                                <p class="price">₹420</p>
+                                <button class="btn-add" data-name="Iced Mocha" data-price="420">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- New Iced Beverage 2 -->
+                    <div class="col d-flex">
+                        <div class="card w-100">
+                            <img src="Images/green_tea.jpg" class="card-img-top" alt="Green Tea Latte" />
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Green Tea Latte</h5>
+                                <p class="card-text">Iced green tea with creamy milk.</p>
+                                <p class="price">₹397</p>
+                                <button class="btn-add" data-name="Green Tea Latte" data-price="397">Add to
+                                    Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- Food -->
+            <section>
+                <h2 class="category-title">Food</h2>
+                <div class="row row-cols-1 row-cols-md-3 g-4">
+
+                    <div class="col d-flex">
+                        <div class="card w-100">
+                            <img src="Images/Butter_Croissant.jpeg" class="card-img-top" alt="Croissant" />
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Butter Croissant</h5>
+                                <p class="card-text">Flaky buttery pastry, perfect with coffee.</p>
+                                <p class="price">₹265</p>
+                                <button class="btn-add" data-name="Butter Croissant" data-price="265">Add to
+                                    Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col d-flex">
+                        <div class="card w-100">
+                            <img src="Images/Blueberry_Muffin.jpg" class="card-img-top" alt="Muffin" />
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Blueberry Muffin</h5>
+                                <p class="card-text">Moist muffin filled with fresh blueberries.</p>
+                                <p class="price">₹310</p>
+                                <button class="btn-add" data-name="Blueberry Muffin" data-price="310">Add to
+                                    Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col d-flex">
+                        <div class="card w-100">
+                            <img src="Images/Turkey_Sandwich.webp" class="card-img-top" alt="Sandwich" />
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Turkey Sandwich</h5>
+                                <p class="card-text">Fresh turkey with lettuce and tomato on whole wheat.</p>
+                                <p class="price">₹575</p>
+                                <button class="btn-add" data-name="Turkey Sandwich" data-price="575">Add to
+                                    Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- New Food Item 1 -->
+                    <div class="col d-flex">
+                        <div class="card w-100">
+                            <img src="Images/vegan_salad.webp" class="card-img-top" alt="Vegan Salad" />
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Vegan Salad</h5>
+                                <p class="card-text">Fresh greens with nuts, seeds, and citrus dressing.</p>
+                                <p class="price">₹507</p>
+                                <button class="btn-add" data-name="Vegan Salad" data-price="507">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- New Food Item 2 -->
+                    <div class="col d-flex">
+                        <div class="card w-100">
+                            <img src="Images/chocolate_cake.jpg" class="card-img-top" alt="Chocolate Cake" />
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Chocolate Cake</h5>
+                                <p class="card-text">Rich layered chocolate cake with frosting.</p>
+                                <p class="price">₹397</p>
+                                <button class="btn-add" data-name="Chocolate Cake" data-price="397">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col d-flex">
+                        <div class="card w-100">
+                            <img src="Images/chocolate_Croissant.webp" class="card-img-top" alt="Chocolate Croissant" />
+                            <div class="card-body text-center">
+                                <h5 class="card-title">Chocolate Croissant</h5>
+                                <p class="card-text">Flaky croissant with a rich chocolate center.</p>
+                                <p class="price">₹315</p>
+                                <button class="btn-add" data-name="Chocolate Croissant" data-price="315">Add to
+                                    Cart</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Cart Section -->
+        <!-- ...existing code... -->
+        <aside class="cart-section" tabindex="0">
+            <h2>Your Cart</h2>
+            <div id="cart-items"></div>
+            <p class="total">Total: ₹<span id="cart-total">0.00</span></p>
+            <button class="btn btn-success w-100" id="checkout-btn" disabled
+                aria-label="Checkout and place order">Checkout</button>
+        </aside>
+        <div id="toast"
+            style="position:fixed;bottom:30px;right:30px;z-index:9999;display:none;background:#198754;color:#fff;padding:12px 24px;border-radius:8px;font-weight:600;">
+            Added to cart!</div>
+        <!-- ...existing code... -->
+        <script>
+            const cartItemsEl = document.getElementById('cart-items');
+            const cartTotalEl = document.getElementById('cart-total');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            const toastEl = document.getElementById('toast');
+
+            let cart = {};
+
+            function showToast(msg) {
+                toastEl.textContent = msg;
+                toastEl.style.display = 'block';
+                setTimeout(() => toastEl.style.display = 'none', 1200);
+            }
+
+            function addToCart(name, price) {
+                if (cart[name]) {
+                    cart[name].qty++;
+                } else {
+                    cart[name] = { price: parseFloat(price), qty: 1 };
+                }
+                updateCartUI();
+                showToast(`${name} added to cart!`);
+            }
+
+            function removeFromCart(name) {
+                if (cart[name]) {
+                    cart[name].qty--;
+                    if (cart[name].qty === 0) {
+                        delete cart[name];
+                    }
+                    updateCartUI();
+                }
+            }
+
+            function increaseQty(name) {
+                if (cart[name]) {
+                    cart[name].qty++;
+                    updateCartUI();
+                }
+            }
+
+            function updateCartUI() {
+                cartItemsEl.innerHTML = '';
+                let total = 0;
+                Object.keys(cart).forEach(name => {
+                    const item = cart[name];
+                    total += item.price * item.qty;
+
+                    const div = document.createElement('div');
+                    div.className = 'cart-item';
+                    div.innerHTML = `
+        <span>${name} <small>(₹${item.price.toFixed(2)} x ${item.qty})</small></span>
+        <span>₹${(item.price * item.qty).toFixed(2)}</span>
+        <button class="btn btn-sm btn-danger remove-btn" data-name="${name}" aria-label="Remove one ${name}">-</button>
+        <button class="btn btn-sm btn-success add-btn" data-name="${name}" aria-label="Add one more ${name}">+</button>
+      `;
+                    cartItemsEl.appendChild(div);
+                });
+
+                cartTotalEl.textContent = total.toFixed(2);
+                checkoutBtn.disabled = total === 0;
+
+                document.querySelectorAll('.remove-btn').forEach(btn => {
+                    btn.onclick = () => removeFromCart(btn.getAttribute('data-name'));
+                });
+                document.querySelectorAll('.add-btn').forEach(btn => {
+                    btn.onclick = () => increaseQty(btn.getAttribute('data-name'));
+                });
+            }
+
+            document.querySelectorAll('.btn-add').forEach(button => {
+                button.addEventListener('click', () => {
+                    addToCart(button.getAttribute('data-name'), button.getAttribute('data-price'));
+                });
+            });
+
+            checkoutBtn.addEventListener('click', () => {
+                if (confirm('Confirm checkout?')) {
+                    alert('Thank you for your order! Total: ₹' + cartTotalEl.textContent);
+                    cart = {};
+                    updateCartUI();
+                }
+            });
+
+            // Keyboard accessibility for cart
+            cartItemsEl.addEventListener('keydown', e => {
+                if (e.key === 'Enter') {
+                    const btn = e.target.querySelector('.add-btn');
+                    if (btn) btn.click();
+                }
+            });
+        </script>
+        <!-- ...existing code... -->
+</body>
+
+</html>
